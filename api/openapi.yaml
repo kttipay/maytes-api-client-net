@@ -714,6 +714,7 @@ components:
       id: CaptureCheckoutResponse
     Checkout:
       example:
+        refund_url: refund_url
         checkout_url: checkout_url
         amount: 0
         merchant_order_id: merchant_order_id
@@ -756,6 +757,11 @@ components:
           nullable: true
           type: string
         checkout_url:
+          type: string
+        refund_url:
+          description: "The Maytes refund screen for this checkout, for a popup in\
+            \ your own dashboard. Add `?refund=full` or `?refund=partial` to open\
+            \ on that step. Your staff sign in to the portal."
           type: string
         merchant_expires_at:
           format: date-time
@@ -805,6 +811,7 @@ components:
       - merchant_order_id
       - merchant_processor_fee
       - merchant_service_fee
+      - refund_url
       - refunded_amount
       - remaining_amount
       - return_url
@@ -864,6 +871,7 @@ components:
       id: CheckoutCaptured
     CheckoutCreated:
       example:
+        refund_url: refund_url
         checkout_url: checkout_url
         expires_at: 2000-01-23T04:56:07.000+00:00
         checkout_uuid: checkout_uuid
@@ -875,6 +883,11 @@ components:
           type: string
         checkout_url:
           type: string
+        refund_url:
+          description: "The Maytes refund screen for this checkout, for a popup in\
+            \ your own dashboard. Add `?refund=full` or `?refund=partial` to open\
+            \ on that step. Your staff sign in to the portal."
+          type: string
         expires_at:
           format: date-time
           nullable: true
@@ -883,6 +896,7 @@ components:
       - checkout_url
       - checkout_uuid
       - expires_at
+      - refund_url
       - status
       id: CheckoutCreated
     CheckoutDiscount:
@@ -994,9 +1008,12 @@ components:
           minLength: 1
           type: string
         mobile:
-          description: "E.164, e.g. +61412345678"
-          maxLength: 20
-          minLength: 3
+          description: "Best as E.164, e.g. +61412345678. A national number of your\
+            \ own country is fine. It only pre-fills the customer’s screen, so it\
+            \ is never a reason to refuse the checkout. Leave it out when you only\
+            \ know the name."
+          maxLength: 100
+          nullable: true
           type: string
         email:
           format: email
@@ -1018,7 +1035,6 @@ components:
           minItems: 1
           type: array
       required:
-      - mobile
       - name
       id: CheckoutFriend
     CheckoutFriendItem:
@@ -1243,6 +1259,7 @@ components:
     CreateCheckoutResponse:
       example:
         data:
+          refund_url: refund_url
           checkout_url: checkout_url
           expires_at: 2000-01-23T04:56:07.000+00:00
           checkout_uuid: checkout_uuid
@@ -1500,6 +1517,7 @@ components:
     GetCheckoutResponse:
       example:
         data:
+          refund_url: refund_url
           checkout_url: checkout_url
           amount: 0
           merchant_order_id: merchant_order_id

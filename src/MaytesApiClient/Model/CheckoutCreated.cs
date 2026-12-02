@@ -43,8 +43,9 @@ namespace MaytesApiClient.Model
         /// <param name="checkoutUuid">checkoutUuid (required).</param>
         /// <param name="status">status (required).</param>
         /// <param name="checkoutUrl">checkoutUrl (required).</param>
+        /// <param name="refundUrl">The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal. (required).</param>
         /// <param name="expiresAt">expiresAt (required).</param>
-        public CheckoutCreated(string checkoutUuid = default, string status = default, string checkoutUrl = default, DateTime? expiresAt = default)
+        public CheckoutCreated(string checkoutUuid = default, string status = default, string checkoutUrl = default, string refundUrl = default, DateTime? expiresAt = default)
         {
             // to ensure "checkoutUuid" is required (not null)
             if (checkoutUuid == null)
@@ -64,6 +65,12 @@ namespace MaytesApiClient.Model
                 throw new ArgumentNullException("checkoutUrl is a required property for CheckoutCreated and cannot be null");
             }
             this.CheckoutUrl = checkoutUrl;
+            // to ensure "refundUrl" is required (not null)
+            if (refundUrl == null)
+            {
+                throw new ArgumentNullException("refundUrl is a required property for CheckoutCreated and cannot be null");
+            }
+            this.RefundUrl = refundUrl;
             // to ensure "expiresAt" is required (not null)
             if (expiresAt == null)
             {
@@ -91,6 +98,13 @@ namespace MaytesApiClient.Model
         public string CheckoutUrl { get; set; }
 
         /// <summary>
+        /// The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal.
+        /// </summary>
+        /// <value>The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal.</value>
+        [DataMember(Name = "refund_url", IsRequired = true, EmitDefaultValue = true)]
+        public string RefundUrl { get; set; }
+
+        /// <summary>
         /// Gets or Sets ExpiresAt
         /// </summary>
         [DataMember(Name = "expires_at", IsRequired = true, EmitDefaultValue = true)]
@@ -107,6 +121,7 @@ namespace MaytesApiClient.Model
             sb.Append("  CheckoutUuid: ").Append(CheckoutUuid).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  CheckoutUrl: ").Append(CheckoutUrl).Append("\n");
+            sb.Append("  RefundUrl: ").Append(RefundUrl).Append("\n");
             sb.Append("  ExpiresAt: ").Append(ExpiresAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

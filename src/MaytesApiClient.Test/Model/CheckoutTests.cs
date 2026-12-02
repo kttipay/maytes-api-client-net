@@ -100,6 +100,15 @@ namespace MaytesApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'RefundUrl'
+        /// </summary>
+        [Fact]
+        public void RefundUrlTest()
+        {
+            // TODO unit test for the property 'RefundUrl'
+        }
+
+        /// <summary>
         /// Test the property 'MerchantExpiresAt'
         /// </summary>
         [Fact]

@@ -45,6 +45,7 @@ namespace MaytesApiClient.Model
         /// <param name="status">status (required).</param>
         /// <param name="transactionRef">Always null. Will be removed in a future API version. (required).</param>
         /// <param name="checkoutUrl">checkoutUrl (required).</param>
+        /// <param name="refundUrl">The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal. (required).</param>
         /// <param name="merchantExpiresAt">merchantExpiresAt (required).</param>
         /// <param name="capturedAt">capturedAt (required).</param>
         /// <param name="returnUrl">returnUrl (required).</param>
@@ -57,7 +58,7 @@ namespace MaytesApiClient.Model
         /// <param name="merchantProcessorFee">merchantProcessorFee (required).</param>
         /// <param name="merchantServiceFee">merchantServiceFee (required).</param>
         /// <param name="lastRefundAt">lastRefundAt (required).</param>
-        public Checkout(string checkoutUuid = default, string merchantOrderId = default, string status = default, string transactionRef = default, string checkoutUrl = default, DateTime? merchantExpiresAt = default, DateTime? capturedAt = default, string returnUrl = default, string cancelUrl = default, int amount = default, string currency = default, Fee serviceFee = default, int refundedAmount = default, int remainingAmount = default, int merchantProcessorFee = default, int merchantServiceFee = default, DateTime? lastRefundAt = default)
+        public Checkout(string checkoutUuid = default, string merchantOrderId = default, string status = default, string transactionRef = default, string checkoutUrl = default, string refundUrl = default, DateTime? merchantExpiresAt = default, DateTime? capturedAt = default, string returnUrl = default, string cancelUrl = default, int amount = default, string currency = default, Fee serviceFee = default, int refundedAmount = default, int remainingAmount = default, int merchantProcessorFee = default, int merchantServiceFee = default, DateTime? lastRefundAt = default)
         {
             // to ensure "checkoutUuid" is required (not null)
             if (checkoutUuid == null)
@@ -89,6 +90,12 @@ namespace MaytesApiClient.Model
                 throw new ArgumentNullException("checkoutUrl is a required property for Checkout and cannot be null");
             }
             this.CheckoutUrl = checkoutUrl;
+            // to ensure "refundUrl" is required (not null)
+            if (refundUrl == null)
+            {
+                throw new ArgumentNullException("refundUrl is a required property for Checkout and cannot be null");
+            }
+            this.RefundUrl = refundUrl;
             // to ensure "merchantExpiresAt" is required (not null)
             if (merchantExpiresAt == null)
             {
@@ -168,6 +175,13 @@ namespace MaytesApiClient.Model
         /// </summary>
         [DataMember(Name = "checkout_url", IsRequired = true, EmitDefaultValue = true)]
         public string CheckoutUrl { get; set; }
+
+        /// <summary>
+        /// The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal.
+        /// </summary>
+        /// <value>The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal.</value>
+        [DataMember(Name = "refund_url", IsRequired = true, EmitDefaultValue = true)]
+        public string RefundUrl { get; set; }
 
         /// <summary>
         /// Gets or Sets MerchantExpiresAt
@@ -254,6 +268,7 @@ namespace MaytesApiClient.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  TransactionRef: ").Append(TransactionRef).Append("\n");
             sb.Append("  CheckoutUrl: ").Append(CheckoutUrl).Append("\n");
+            sb.Append("  RefundUrl: ").Append(RefundUrl).Append("\n");
             sb.Append("  MerchantExpiresAt: ").Append(MerchantExpiresAt).Append("\n");
             sb.Append("  CapturedAt: ").Append(CapturedAt).Append("\n");
             sb.Append("  ReturnUrl: ").Append(ReturnUrl).Append("\n");

@@ -41,7 +41,7 @@ namespace MaytesApiClient.Model
         /// Initializes a new instance of the <see cref="CheckoutFriend" /> class.
         /// </summary>
         /// <param name="name">name (required).</param>
-        /// <param name="mobile">E.164, e.g. +61412345678 (required).</param>
+        /// <param name="mobile">Best as E.164, e.g. +61412345678. A national number of your own country is fine. It only pre-fills the customer’s screen, so it is never a reason to refuse the checkout. Leave it out when you only know the name..</param>
         /// <param name="email">email.</param>
         /// <param name="amount">This friend’s share in minor units. Give it for every friend or for none..</param>
         /// <param name="items">The cart lines this friend pays for (item_assignment only). Give it for every friend or for none..</param>
@@ -53,11 +53,6 @@ namespace MaytesApiClient.Model
                 throw new ArgumentNullException("name is a required property for CheckoutFriend and cannot be null");
             }
             this.Name = name;
-            // to ensure "mobile" is required (not null)
-            if (mobile == null)
-            {
-                throw new ArgumentNullException("mobile is a required property for CheckoutFriend and cannot be null");
-            }
             this.Mobile = mobile;
             this.Email = email;
             this.Amount = amount;
@@ -71,10 +66,10 @@ namespace MaytesApiClient.Model
         public string Name { get; set; }
 
         /// <summary>
-        /// E.164, e.g. +61412345678
+        /// Best as E.164, e.g. +61412345678. A national number of your own country is fine. It only pre-fills the customer’s screen, so it is never a reason to refuse the checkout. Leave it out when you only know the name.
         /// </summary>
-        /// <value>E.164, e.g. +61412345678</value>
-        [DataMember(Name = "mobile", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>Best as E.164, e.g. +61412345678. A national number of your own country is fine. It only pre-fills the customer’s screen, so it is never a reason to refuse the checkout. Leave it out when you only know the name.</value>
+        [DataMember(Name = "mobile", EmitDefaultValue = true)]
         public string Mobile { get; set; }
 
         /// <summary>
@@ -143,15 +138,9 @@ namespace MaytesApiClient.Model
             }
 
             // Mobile (string) maxLength
-            if (this.Mobile != null && this.Mobile.Length > 20)
+            if (this.Mobile != null && this.Mobile.Length > 100)
             {
-                yield return new ValidationResult("Invalid value for Mobile, length must be less than 20.", new [] { "Mobile" });
-            }
-
-            // Mobile (string) minLength
-            if (this.Mobile != null && this.Mobile.Length < 3)
-            {
-                yield return new ValidationResult("Invalid value for Mobile, length must be greater than 3.", new [] { "Mobile" });
+                yield return new ValidationResult("Invalid value for Mobile, length must be less than 100.", new [] { "Mobile" });
             }
 
             if (this.Email != null) {
