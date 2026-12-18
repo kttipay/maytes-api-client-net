@@ -79,7 +79,7 @@ namespace MaytesApiClient.Model
         /// <param name="customerData">customerData.</param>
         /// <param name="metadata">metadata.</param>
         /// <param name="allocationModel">allocationModel.</param>
-        /// <param name="siteReference">Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account..</param>
+        /// <param name="siteReference">Your own reference of the site this checkout is for, when you sell for several sites, exactly as set up with Maytes (case-sensitive). Get checkout returns that site. Sites must be turned on for your account..</param>
         /// <param name="friends">Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it..</param>
         public CreateCheckoutRequest(string merchantOrderId = default, DateTime? merchantExpiresAt = default, int totalAmount = default, string currency = default, string returnUrl = default, string cancelUrl = default, List<LineItem> items = default, List<CheckoutFee> fees = default, List<CheckoutDiscount> discounts = default, Tax tax = default, int? shippingAmount = default, CustomerData customerData = default, Dictionary<string, Object> metadata = default, AllocationModelEnum? allocationModel = default, string siteReference = default, CheckoutFriends friends = default)
         {
@@ -200,9 +200,9 @@ namespace MaytesApiClient.Model
         public Dictionary<string, Object> Metadata { get; set; }
 
         /// <summary>
-        /// Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.
+        /// Your own reference of the site this checkout is for, when you sell for several sites, exactly as set up with Maytes (case-sensitive). Get checkout returns that site. Sites must be turned on for your account.
         /// </summary>
-        /// <value>Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.</value>
+        /// <value>Your own reference of the site this checkout is for, when you sell for several sites, exactly as set up with Maytes (case-sensitive). Get checkout returns that site. Sites must be turned on for your account.</value>
         [DataMember(Name = "site_reference", EmitDefaultValue = true)]
         public string SiteReference { get; set; }
 
