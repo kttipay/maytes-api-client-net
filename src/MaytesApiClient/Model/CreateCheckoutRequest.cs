@@ -79,8 +79,9 @@ namespace MaytesApiClient.Model
         /// <param name="customerData">customerData.</param>
         /// <param name="metadata">metadata.</param>
         /// <param name="allocationModel">allocationModel.</param>
+        /// <param name="siteReference">Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account..</param>
         /// <param name="friends">Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it..</param>
-        public CreateCheckoutRequest(string merchantOrderId = default, DateTime? merchantExpiresAt = default, int totalAmount = default, string currency = default, string returnUrl = default, string cancelUrl = default, List<LineItem> items = default, List<CheckoutFee> fees = default, List<CheckoutDiscount> discounts = default, Tax tax = default, int? shippingAmount = default, CustomerData customerData = default, Dictionary<string, Object> metadata = default, AllocationModelEnum? allocationModel = default, CheckoutFriends friends = default)
+        public CreateCheckoutRequest(string merchantOrderId = default, DateTime? merchantExpiresAt = default, int totalAmount = default, string currency = default, string returnUrl = default, string cancelUrl = default, List<LineItem> items = default, List<CheckoutFee> fees = default, List<CheckoutDiscount> discounts = default, Tax tax = default, int? shippingAmount = default, CustomerData customerData = default, Dictionary<string, Object> metadata = default, AllocationModelEnum? allocationModel = default, string siteReference = default, CheckoutFriends friends = default)
         {
             this.TotalAmount = totalAmount;
             // to ensure "currency" is required (not null)
@@ -116,6 +117,7 @@ namespace MaytesApiClient.Model
             this.CustomerData = customerData;
             this.Metadata = metadata;
             this.AllocationModel = allocationModel;
+            this.SiteReference = siteReference;
             this.Friends = friends;
         }
 
@@ -198,6 +200,13 @@ namespace MaytesApiClient.Model
         public Dictionary<string, Object> Metadata { get; set; }
 
         /// <summary>
+        /// Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.
+        /// </summary>
+        /// <value>Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.</value>
+        [DataMember(Name = "site_reference", EmitDefaultValue = true)]
+        public string SiteReference { get; set; }
+
+        /// <summary>
         /// Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it.
         /// </summary>
         /// <value>Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it.</value>
@@ -226,6 +235,7 @@ namespace MaytesApiClient.Model
             sb.Append("  CustomerData: ").Append(CustomerData).Append("\n");
             sb.Append("  Metadata: ").Append(Metadata).Append("\n");
             sb.Append("  AllocationModel: ").Append(AllocationModel).Append("\n");
+            sb.Append("  SiteReference: ").Append(SiteReference).Append("\n");
             sb.Append("  Friends: ").Append(Friends).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -266,6 +276,12 @@ namespace MaytesApiClient.Model
             if (this.ShippingAmount < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for ShippingAmount, must be a value greater than or equal to 0.", new [] { "ShippingAmount" });
+            }
+
+            // SiteReference (string) minLength
+            if (this.SiteReference != null && this.SiteReference.Length < 1)
+            {
+                yield return new ValidationResult("Invalid value for SiteReference, length must be greater than 1.", new [] { "SiteReference" });
             }
 
             yield break;

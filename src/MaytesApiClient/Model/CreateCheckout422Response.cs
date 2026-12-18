@@ -63,22 +63,40 @@ namespace MaytesApiClient.Model
             InvalidAmountArithmetic = 4,
 
             /// <summary>
+            /// Enum SiteNotFound for value: site_not_found
+            /// </summary>
+            [EnumMember(Value = "site_not_found")]
+            SiteNotFound = 5,
+
+            /// <summary>
+            /// Enum SiteArchived for value: site_archived
+            /// </summary>
+            [EnumMember(Value = "site_archived")]
+            SiteArchived = 6,
+
+            /// <summary>
+            /// Enum SiteRequired for value: site_required
+            /// </summary>
+            [EnumMember(Value = "site_required")]
+            SiteRequired = 7,
+
+            /// <summary>
             /// Enum CurrencyNotSupported for value: currency_not_supported
             /// </summary>
             [EnumMember(Value = "currency_not_supported")]
-            CurrencyNotSupported = 5,
+            CurrencyNotSupported = 8,
 
             /// <summary>
             /// Enum MerchantCurrencyMismatch for value: merchant_currency_mismatch
             /// </summary>
             [EnumMember(Value = "merchant_currency_mismatch")]
-            MerchantCurrencyMismatch = 6,
+            MerchantCurrencyMismatch = 9,
 
             /// <summary>
             /// Enum MerchantNotConfigured for value: merchant_not_configured
             /// </summary>
             [EnumMember(Value = "merchant_not_configured")]
-            MerchantNotConfigured = 7
+            MerchantNotConfigured = 10
         }
 
 

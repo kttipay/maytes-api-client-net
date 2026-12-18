@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **CancelUrl** | **string** |  | 
 **Amount** | **int** |  | 
 **Currency** | **string** |  | 
+**Site** | [**CheckoutSite**](CheckoutSite.md) | The site this checkout is for, or null when it names none. | 
 **ServiceFee** | [**Fee**](Fee.md) |  | 
 **RefundedAmount** | **int** |  | 
 **RemainingAmount** | **int** |  | 

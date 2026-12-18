@@ -11,8 +11,11 @@ All URIs are relative to *http://localhost*
 | [**GetHealth**](DefaultApi.md#gethealth) | **GET** /api/health | Health check |
 | [**GetOAuthToken**](DefaultApi.md#getoauthtoken) | **POST** /oauth/token | Issue an access token |
 | [**GetSettlement**](DefaultApi.md#getsettlement) | **GET** /api/merchant/v1/settlements/{uuid} | Get a settlement by UUID |
+| [**ListCheckoutPayments**](DefaultApi.md#listcheckoutpayments) | **GET** /api/merchant/v1/checkouts/{checkoutUuid}/payments | List a checkout&#39;s payments |
+| [**ListCheckoutRefunds**](DefaultApi.md#listcheckoutrefunds) | **GET** /api/merchant/v1/checkouts/{checkoutUuid}/refunds | List a checkout&#39;s refunds |
 | [**ListSettlements**](DefaultApi.md#listsettlements) | **GET** /api/merchant/v1/settlements | List settlements for this merchant |
 | [**RefundCheckout**](DefaultApi.md#refundcheckout) | **POST** /api/merchant/v1/checkouts/{checkoutUuid}/refund | Refund a captured checkout |
+| [**RefundCheckoutPayment**](DefaultApi.md#refundcheckoutpayment) | **POST** /api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds | Refund one payment of a checkout |
 
 <a id="cancelcheckout"></a>
 # **CancelCheckout**
@@ -700,6 +703,206 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="listcheckoutpayments"></a>
+# **ListCheckoutPayments**
+> ListCheckoutPaymentsResponse ListCheckoutPayments (string checkoutUuid)
+
+List a checkout's payments
+
+Every authorised or captured payment of the checkout: the buyer's own payments and each mate's. Each carries the `uuid` to refund it by and its `refundable_amount`.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using MaytesApiClient.Api;
+using MaytesApiClient.Client;
+using MaytesApiClient.Model;
+
+namespace Example
+{
+    public class ListCheckoutPaymentsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "http://localhost";
+            // Configure Bearer token for authorization: bearer
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new DefaultApi(httpClient, config, httpClientHandler);
+            var checkoutUuid = "checkoutUuid_example";  // string | 
+
+            try
+            {
+                // List a checkout's payments
+                ListCheckoutPaymentsResponse result = apiInstance.ListCheckoutPayments(checkoutUuid);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.ListCheckoutPayments: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListCheckoutPaymentsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // List a checkout's payments
+    ApiResponse<ListCheckoutPaymentsResponse> response = apiInstance.ListCheckoutPaymentsWithHttpInfo(checkoutUuid);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling DefaultApi.ListCheckoutPaymentsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **checkoutUuid** | **string** |  |  |
+
+### Return type
+
+[**ListCheckoutPaymentsResponse**](ListCheckoutPaymentsResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **401** |  |  -  |
+| **404** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="listcheckoutrefunds"></a>
+# **ListCheckoutRefunds**
+> ListCheckoutRefundsResponse ListCheckoutRefunds (string checkoutUuid)
+
+List a checkout's refunds
+
+Every refund of the checkout, newest first, however it was started.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using MaytesApiClient.Api;
+using MaytesApiClient.Client;
+using MaytesApiClient.Model;
+
+namespace Example
+{
+    public class ListCheckoutRefundsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "http://localhost";
+            // Configure Bearer token for authorization: bearer
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new DefaultApi(httpClient, config, httpClientHandler);
+            var checkoutUuid = "checkoutUuid_example";  // string | 
+
+            try
+            {
+                // List a checkout's refunds
+                ListCheckoutRefundsResponse result = apiInstance.ListCheckoutRefunds(checkoutUuid);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.ListCheckoutRefunds: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListCheckoutRefundsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // List a checkout's refunds
+    ApiResponse<ListCheckoutRefundsResponse> response = apiInstance.ListCheckoutRefundsWithHttpInfo(checkoutUuid);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling DefaultApi.ListCheckoutRefundsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **checkoutUuid** | **string** |  |  |
+
+### Return type
+
+[**ListCheckoutRefundsResponse**](ListCheckoutRefundsResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **401** |  |  -  |
+| **404** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="listsettlements"></a>
 # **ListSettlements**
 > ListSettlementsResponse ListSettlements (Object? offset = null, Object? limit = null, string? sortDir = null, string? sortBy = null, Object? createdBefore = null, Object? createdAfter = null, string? status = null)
@@ -908,6 +1111,112 @@ void (empty response body)
 | **402** |  |  -  |
 | **404** |  |  -  |
 | **409** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="refundcheckoutpayment"></a>
+# **RefundCheckoutPayment**
+> RefundCheckoutPaymentResponse RefundCheckoutPayment (string checkoutUuid, string paymentUuid, RefundCheckoutPaymentRequest refundCheckoutPaymentRequest)
+
+Refund one payment of a checkout
+
+Refunds `amount` of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using MaytesApiClient.Api;
+using MaytesApiClient.Client;
+using MaytesApiClient.Model;
+
+namespace Example
+{
+    public class RefundCheckoutPaymentExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "http://localhost";
+            // Configure Bearer token for authorization: bearer
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new DefaultApi(httpClient, config, httpClientHandler);
+            var checkoutUuid = "checkoutUuid_example";  // string | 
+            var paymentUuid = "paymentUuid_example";  // string | 
+            var refundCheckoutPaymentRequest = new RefundCheckoutPaymentRequest(); // RefundCheckoutPaymentRequest | 
+
+            try
+            {
+                // Refund one payment of a checkout
+                RefundCheckoutPaymentResponse result = apiInstance.RefundCheckoutPayment(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.RefundCheckoutPayment: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the RefundCheckoutPaymentWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Refund one payment of a checkout
+    ApiResponse<RefundCheckoutPaymentResponse> response = apiInstance.RefundCheckoutPaymentWithHttpInfo(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling DefaultApi.RefundCheckoutPaymentWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **checkoutUuid** | **string** |  |  |
+| **paymentUuid** | **string** |  |  |
+| **refundCheckoutPaymentRequest** | [**RefundCheckoutPaymentRequest**](RefundCheckoutPaymentRequest.md) |  |  |
+
+### Return type
+
+[**RefundCheckoutPaymentResponse**](RefundCheckoutPaymentResponse.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** |  |  -  |
+| **401** |  |  -  |
+| **404** |  |  -  |
+| **409** |  |  -  |
+| **422** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -158,6 +158,48 @@ namespace MaytesApiClient.Api
         /// <returns>ApiResponse of GetSettlementResponse</returns>
         ApiResponse<GetSettlementResponse> GetSettlementWithHttpInfo(string uuid);
         /// <summary>
+        /// List a checkout&#39;s payments
+        /// </summary>
+        /// <remarks>
+        /// Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <returns>ListCheckoutPaymentsResponse</returns>
+        ListCheckoutPaymentsResponse ListCheckoutPayments(string checkoutUuid);
+
+        /// <summary>
+        /// List a checkout&#39;s payments
+        /// </summary>
+        /// <remarks>
+        /// Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <returns>ApiResponse of ListCheckoutPaymentsResponse</returns>
+        ApiResponse<ListCheckoutPaymentsResponse> ListCheckoutPaymentsWithHttpInfo(string checkoutUuid);
+        /// <summary>
+        /// List a checkout&#39;s refunds
+        /// </summary>
+        /// <remarks>
+        /// Every refund of the checkout, newest first, however it was started.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <returns>ListCheckoutRefundsResponse</returns>
+        ListCheckoutRefundsResponse ListCheckoutRefunds(string checkoutUuid);
+
+        /// <summary>
+        /// List a checkout&#39;s refunds
+        /// </summary>
+        /// <remarks>
+        /// Every refund of the checkout, newest first, however it was started.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <returns>ApiResponse of ListCheckoutRefundsResponse</returns>
+        ApiResponse<ListCheckoutRefundsResponse> ListCheckoutRefundsWithHttpInfo(string checkoutUuid);
+        /// <summary>
         /// List settlements for this merchant
         /// </summary>
         /// <remarks>
@@ -213,6 +255,31 @@ namespace MaytesApiClient.Api
         /// <param name="createRefundRequest"></param>
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> RefundCheckoutWithHttpInfo(string checkoutUuid, CreateRefundRequest createRefundRequest);
+        /// <summary>
+        /// Refund one payment of a checkout
+        /// </summary>
+        /// <remarks>
+        /// Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="paymentUuid"></param>
+        /// <param name="refundCheckoutPaymentRequest"></param>
+        /// <returns>RefundCheckoutPaymentResponse</returns>
+        RefundCheckoutPaymentResponse RefundCheckoutPayment(string checkoutUuid, string paymentUuid, RefundCheckoutPaymentRequest refundCheckoutPaymentRequest);
+
+        /// <summary>
+        /// Refund one payment of a checkout
+        /// </summary>
+        /// <remarks>
+        /// Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="paymentUuid"></param>
+        /// <param name="refundCheckoutPaymentRequest"></param>
+        /// <returns>ApiResponse of RefundCheckoutPaymentResponse</returns>
+        ApiResponse<RefundCheckoutPaymentResponse> RefundCheckoutPaymentWithHttpInfo(string checkoutUuid, string paymentUuid, RefundCheckoutPaymentRequest refundCheckoutPaymentRequest);
         #endregion Synchronous Operations
     }
 
@@ -388,6 +455,52 @@ namespace MaytesApiClient.Api
         /// <returns>Task of ApiResponse (GetSettlementResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<GetSettlementResponse>> GetSettlementWithHttpInfoAsync(string uuid, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// List a checkout&#39;s payments
+        /// </summary>
+        /// <remarks>
+        /// Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListCheckoutPaymentsResponse</returns>
+        System.Threading.Tasks.Task<ListCheckoutPaymentsResponse> ListCheckoutPaymentsAsync(string checkoutUuid, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List a checkout&#39;s payments
+        /// </summary>
+        /// <remarks>
+        /// Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListCheckoutPaymentsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ListCheckoutPaymentsResponse>> ListCheckoutPaymentsWithHttpInfoAsync(string checkoutUuid, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List a checkout&#39;s refunds
+        /// </summary>
+        /// <remarks>
+        /// Every refund of the checkout, newest first, however it was started.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListCheckoutRefundsResponse</returns>
+        System.Threading.Tasks.Task<ListCheckoutRefundsResponse> ListCheckoutRefundsAsync(string checkoutUuid, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List a checkout&#39;s refunds
+        /// </summary>
+        /// <remarks>
+        /// Every refund of the checkout, newest first, however it was started.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListCheckoutRefundsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ListCheckoutRefundsResponse>> ListCheckoutRefundsWithHttpInfoAsync(string checkoutUuid, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// List settlements for this merchant
         /// </summary>
         /// <remarks>
@@ -447,6 +560,33 @@ namespace MaytesApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> RefundCheckoutWithHttpInfoAsync(string checkoutUuid, CreateRefundRequest createRefundRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Refund one payment of a checkout
+        /// </summary>
+        /// <remarks>
+        /// Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="paymentUuid"></param>
+        /// <param name="refundCheckoutPaymentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RefundCheckoutPaymentResponse</returns>
+        System.Threading.Tasks.Task<RefundCheckoutPaymentResponse> RefundCheckoutPaymentAsync(string checkoutUuid, string paymentUuid, RefundCheckoutPaymentRequest refundCheckoutPaymentRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Refund one payment of a checkout
+        /// </summary>
+        /// <remarks>
+        /// Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+        /// </remarks>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="paymentUuid"></param>
+        /// <param name="refundCheckoutPaymentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RefundCheckoutPaymentResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<RefundCheckoutPaymentResponse>> RefundCheckoutPaymentWithHttpInfoAsync(string checkoutUuid, string paymentUuid, RefundCheckoutPaymentRequest refundCheckoutPaymentRequest, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -1560,6 +1700,260 @@ namespace MaytesApiClient.Api
         }
 
         /// <summary>
+        /// List a checkout&#39;s payments Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <returns>ListCheckoutPaymentsResponse</returns>
+        public ListCheckoutPaymentsResponse ListCheckoutPayments(string checkoutUuid)
+        {
+            MaytesApiClient.Client.ApiResponse<ListCheckoutPaymentsResponse> localVarResponse = ListCheckoutPaymentsWithHttpInfo(checkoutUuid);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List a checkout&#39;s payments Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <returns>ApiResponse of ListCheckoutPaymentsResponse</returns>
+        public MaytesApiClient.Client.ApiResponse<ListCheckoutPaymentsResponse> ListCheckoutPaymentsWithHttpInfo(string checkoutUuid)
+        {
+            // verify the required parameter 'checkoutUuid' is set
+            if (checkoutUuid == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'checkoutUuid' when calling DefaultApi->ListCheckoutPayments");
+
+            MaytesApiClient.Client.RequestOptions localVarRequestOptions = new MaytesApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = MaytesApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = MaytesApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("checkoutUuid", MaytesApiClient.Client.ClientUtils.ParameterToString(checkoutUuid)); // path parameter
+
+            // authentication (bearer) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ListCheckoutPaymentsResponse>("/api/merchant/v1/checkouts/{checkoutUuid}/payments", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListCheckoutPayments", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List a checkout&#39;s payments Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListCheckoutPaymentsResponse</returns>
+        public async System.Threading.Tasks.Task<ListCheckoutPaymentsResponse> ListCheckoutPaymentsAsync(string checkoutUuid, System.Threading.CancellationToken cancellationToken = default)
+        {
+            MaytesApiClient.Client.ApiResponse<ListCheckoutPaymentsResponse> localVarResponse = await ListCheckoutPaymentsWithHttpInfoAsync(checkoutUuid, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List a checkout&#39;s payments Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListCheckoutPaymentsResponse)</returns>
+        public async System.Threading.Tasks.Task<MaytesApiClient.Client.ApiResponse<ListCheckoutPaymentsResponse>> ListCheckoutPaymentsWithHttpInfoAsync(string checkoutUuid, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'checkoutUuid' is set
+            if (checkoutUuid == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'checkoutUuid' when calling DefaultApi->ListCheckoutPayments");
+
+
+            MaytesApiClient.Client.RequestOptions localVarRequestOptions = new MaytesApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = MaytesApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = MaytesApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("checkoutUuid", MaytesApiClient.Client.ClientUtils.ParameterToString(checkoutUuid)); // path parameter
+
+            // authentication (bearer) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ListCheckoutPaymentsResponse>("/api/merchant/v1/checkouts/{checkoutUuid}/payments", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListCheckoutPayments", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List a checkout&#39;s refunds Every refund of the checkout, newest first, however it was started.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <returns>ListCheckoutRefundsResponse</returns>
+        public ListCheckoutRefundsResponse ListCheckoutRefunds(string checkoutUuid)
+        {
+            MaytesApiClient.Client.ApiResponse<ListCheckoutRefundsResponse> localVarResponse = ListCheckoutRefundsWithHttpInfo(checkoutUuid);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List a checkout&#39;s refunds Every refund of the checkout, newest first, however it was started.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <returns>ApiResponse of ListCheckoutRefundsResponse</returns>
+        public MaytesApiClient.Client.ApiResponse<ListCheckoutRefundsResponse> ListCheckoutRefundsWithHttpInfo(string checkoutUuid)
+        {
+            // verify the required parameter 'checkoutUuid' is set
+            if (checkoutUuid == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'checkoutUuid' when calling DefaultApi->ListCheckoutRefunds");
+
+            MaytesApiClient.Client.RequestOptions localVarRequestOptions = new MaytesApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = MaytesApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = MaytesApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("checkoutUuid", MaytesApiClient.Client.ClientUtils.ParameterToString(checkoutUuid)); // path parameter
+
+            // authentication (bearer) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ListCheckoutRefundsResponse>("/api/merchant/v1/checkouts/{checkoutUuid}/refunds", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListCheckoutRefunds", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List a checkout&#39;s refunds Every refund of the checkout, newest first, however it was started.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListCheckoutRefundsResponse</returns>
+        public async System.Threading.Tasks.Task<ListCheckoutRefundsResponse> ListCheckoutRefundsAsync(string checkoutUuid, System.Threading.CancellationToken cancellationToken = default)
+        {
+            MaytesApiClient.Client.ApiResponse<ListCheckoutRefundsResponse> localVarResponse = await ListCheckoutRefundsWithHttpInfoAsync(checkoutUuid, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List a checkout&#39;s refunds Every refund of the checkout, newest first, however it was started.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListCheckoutRefundsResponse)</returns>
+        public async System.Threading.Tasks.Task<MaytesApiClient.Client.ApiResponse<ListCheckoutRefundsResponse>> ListCheckoutRefundsWithHttpInfoAsync(string checkoutUuid, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'checkoutUuid' is set
+            if (checkoutUuid == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'checkoutUuid' when calling DefaultApi->ListCheckoutRefunds");
+
+
+            MaytesApiClient.Client.RequestOptions localVarRequestOptions = new MaytesApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = MaytesApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = MaytesApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("checkoutUuid", MaytesApiClient.Client.ClientUtils.ParameterToString(checkoutUuid)); // path parameter
+
+            // authentication (bearer) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ListCheckoutRefundsResponse>("/api/merchant/v1/checkouts/{checkoutUuid}/refunds", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListCheckoutRefunds", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// List settlements for this merchant Returns settlements for the authenticated merchant. Default sort: created_at ASC.
         /// </summary>
         /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1891,6 +2285,163 @@ namespace MaytesApiClient.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("RefundCheckout", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Refund one payment of a checkout Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="paymentUuid"></param>
+        /// <param name="refundCheckoutPaymentRequest"></param>
+        /// <returns>RefundCheckoutPaymentResponse</returns>
+        public RefundCheckoutPaymentResponse RefundCheckoutPayment(string checkoutUuid, string paymentUuid, RefundCheckoutPaymentRequest refundCheckoutPaymentRequest)
+        {
+            MaytesApiClient.Client.ApiResponse<RefundCheckoutPaymentResponse> localVarResponse = RefundCheckoutPaymentWithHttpInfo(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Refund one payment of a checkout Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="paymentUuid"></param>
+        /// <param name="refundCheckoutPaymentRequest"></param>
+        /// <returns>ApiResponse of RefundCheckoutPaymentResponse</returns>
+        public MaytesApiClient.Client.ApiResponse<RefundCheckoutPaymentResponse> RefundCheckoutPaymentWithHttpInfo(string checkoutUuid, string paymentUuid, RefundCheckoutPaymentRequest refundCheckoutPaymentRequest)
+        {
+            // verify the required parameter 'checkoutUuid' is set
+            if (checkoutUuid == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'checkoutUuid' when calling DefaultApi->RefundCheckoutPayment");
+
+            // verify the required parameter 'paymentUuid' is set
+            if (paymentUuid == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'paymentUuid' when calling DefaultApi->RefundCheckoutPayment");
+
+            // verify the required parameter 'refundCheckoutPaymentRequest' is set
+            if (refundCheckoutPaymentRequest == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'refundCheckoutPaymentRequest' when calling DefaultApi->RefundCheckoutPayment");
+
+            MaytesApiClient.Client.RequestOptions localVarRequestOptions = new MaytesApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = MaytesApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = MaytesApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("checkoutUuid", MaytesApiClient.Client.ClientUtils.ParameterToString(checkoutUuid)); // path parameter
+            localVarRequestOptions.PathParameters.Add("paymentUuid", MaytesApiClient.Client.ClientUtils.ParameterToString(paymentUuid)); // path parameter
+            localVarRequestOptions.Data = refundCheckoutPaymentRequest;
+
+            // authentication (bearer) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<RefundCheckoutPaymentResponse>("/api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RefundCheckoutPayment", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Refund one payment of a checkout Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="paymentUuid"></param>
+        /// <param name="refundCheckoutPaymentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of RefundCheckoutPaymentResponse</returns>
+        public async System.Threading.Tasks.Task<RefundCheckoutPaymentResponse> RefundCheckoutPaymentAsync(string checkoutUuid, string paymentUuid, RefundCheckoutPaymentRequest refundCheckoutPaymentRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            MaytesApiClient.Client.ApiResponse<RefundCheckoutPaymentResponse> localVarResponse = await RefundCheckoutPaymentWithHttpInfoAsync(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Refund one payment of a checkout Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+        /// </summary>
+        /// <exception cref="MaytesApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="checkoutUuid"></param>
+        /// <param name="paymentUuid"></param>
+        /// <param name="refundCheckoutPaymentRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (RefundCheckoutPaymentResponse)</returns>
+        public async System.Threading.Tasks.Task<MaytesApiClient.Client.ApiResponse<RefundCheckoutPaymentResponse>> RefundCheckoutPaymentWithHttpInfoAsync(string checkoutUuid, string paymentUuid, RefundCheckoutPaymentRequest refundCheckoutPaymentRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'checkoutUuid' is set
+            if (checkoutUuid == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'checkoutUuid' when calling DefaultApi->RefundCheckoutPayment");
+
+            // verify the required parameter 'paymentUuid' is set
+            if (paymentUuid == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'paymentUuid' when calling DefaultApi->RefundCheckoutPayment");
+
+            // verify the required parameter 'refundCheckoutPaymentRequest' is set
+            if (refundCheckoutPaymentRequest == null)
+                throw new MaytesApiClient.Client.ApiException(400, "Missing required parameter 'refundCheckoutPaymentRequest' when calling DefaultApi->RefundCheckoutPayment");
+
+
+            MaytesApiClient.Client.RequestOptions localVarRequestOptions = new MaytesApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = MaytesApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = MaytesApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("checkoutUuid", MaytesApiClient.Client.ClientUtils.ParameterToString(checkoutUuid)); // path parameter
+            localVarRequestOptions.PathParameters.Add("paymentUuid", MaytesApiClient.Client.ClientUtils.ParameterToString(paymentUuid)); // path parameter
+            localVarRequestOptions.Data = refundCheckoutPaymentRequest;
+
+            // authentication (bearer) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<RefundCheckoutPaymentResponse>("/api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RefundCheckoutPayment", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

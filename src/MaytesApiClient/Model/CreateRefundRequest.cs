@@ -41,7 +41,7 @@ namespace MaytesApiClient.Model
         /// Initializes a new instance of the <see cref="CreateRefundRequest" /> class.
         /// </summary>
         /// <param name="reason">Free-text reason; forwarded to Stripe as refund metadata..</param>
-        /// <param name="merchantRefundRef">Idempotency key scoped to the merchant. Repeating the same value returns the existing refund. (required).</param>
+        /// <param name="merchantRefundRef">Your own tag for this refund, sent back in the refund webhooks. Not an idempotency key. (required).</param>
         public CreateRefundRequest(string reason = default, string merchantRefundRef = default)
         {
             // to ensure "merchantRefundRef" is required (not null)
@@ -61,9 +61,9 @@ namespace MaytesApiClient.Model
         public string Reason { get; set; }
 
         /// <summary>
-        /// Idempotency key scoped to the merchant. Repeating the same value returns the existing refund.
+        /// Your own tag for this refund, sent back in the refund webhooks. Not an idempotency key.
         /// </summary>
-        /// <value>Idempotency key scoped to the merchant. Repeating the same value returns the existing refund.</value>
+        /// <value>Your own tag for this refund, sent back in the refund webhooks. Not an idempotency key.</value>
         [DataMember(Name = "merchant_refund_ref", IsRequired = true, EmitDefaultValue = true)]
         public string MerchantRefundRef { get; set; }
 

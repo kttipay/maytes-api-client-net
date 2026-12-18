@@ -45,10 +45,16 @@ namespace MaytesApiClient.Model
             NotRefundable = 1,
 
             /// <summary>
+            /// Enum RefundInProgress for value: refund_in_progress
+            /// </summary>
+            [EnumMember(Value = "refund_in_progress")]
+            RefundInProgress = 2,
+
+            /// <summary>
             /// Enum PaymentHasChargeback for value: payment_has_chargeback
             /// </summary>
             [EnumMember(Value = "payment_has_chargeback")]
-            PaymentHasChargeback = 2
+            PaymentHasChargeback = 3
         }
 
 

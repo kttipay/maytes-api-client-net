@@ -87,6 +87,14 @@ paths:
                       Maytes to turn them on.
                     error: Forbidden
                     code: api_checkouts_disabled
+                sites_not_enabled:
+                  summary: "Sites are not enabled for this merchant, so site_reference\
+                    \ cannot be sent. Contact Maytes to turn them on."
+                  value:
+                    message: "Sites are not enabled for this merchant, so site_reference\
+                      \ cannot be sent. Contact Maytes to turn them on."
+                    error: Forbidden
+                    code: sites_not_enabled
               schema:
                 $ref: "#/components/schemas/createCheckout_403_response"
           description: ""
@@ -140,6 +148,24 @@ paths:
                     message: Amount arithmetic mismatch
                     error: Unprocessable Entity
                     code: invalid_amount_arithmetic
+                site_not_found:
+                  summary: You have no site with this site_reference
+                  value:
+                    message: You have no site with this site_reference
+                    error: Unprocessable Entity
+                    code: site_not_found
+                site_archived:
+                  summary: This site is archived and cannot take new checkouts
+                  value:
+                    message: This site is archived and cannot take new checkouts
+                    error: Unprocessable Entity
+                    code: site_archived
+                site_required:
+                  summary: "Every checkout must name one of your sites: send site_reference"
+                  value:
+                    message: "Every checkout must name one of your sites: send site_reference"
+                    error: Unprocessable Entity
+                    code: site_required
                 currency_not_supported:
                   summary: The platform does not support checkouts in this currency
                   value:
@@ -491,6 +517,14 @@ paths:
                     message: Checkout is not in a refundable state
                     error: Conflict
                     code: not_refundable
+                refund_in_progress:
+                  summary: Another refund on this checkout is still going through.
+                    Wait for it to finish.
+                  value:
+                    message: Another refund on this checkout is still going through.
+                      Wait for it to finish.
+                    error: Conflict
+                    code: refund_in_progress
                 payment_has_chargeback:
                   summary: "A payment in this refund has an open or lost chargeback,\
                     \ so it cannot be refunded"
@@ -505,6 +539,223 @@ paths:
       security:
       - bearer: []
       summary: Refund a captured checkout
+      tags:
+      - Default
+  /api/merchant/v1/checkouts/{checkoutUuid}/payments:
+    get:
+      description: "Every authorised or captured payment of the checkout: the buyer's\
+        \ own payments and each mate's. Each carries the `uuid` to refund it by and\
+        \ its `refundable_amount`."
+      operationId: listCheckoutPayments
+      parameters:
+      - explode: false
+        in: path
+        name: checkoutUuid
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListCheckoutPaymentsResponse"
+          description: ""
+        "401":
+          content:
+            application/json:
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    message: Unauthorized
+                    error: Unauthorized
+                    code: unauthorized
+              schema:
+                $ref: "#/components/schemas/createCheckout_401_response"
+          description: ""
+        "404":
+          content:
+            application/json:
+              examples:
+                not_found:
+                  summary: Checkout not found
+                  value:
+                    message: Checkout not found
+                    error: Not Found
+                    code: not_found
+              schema:
+                $ref: "#/components/schemas/getCheckout_404_response"
+          description: ""
+      security:
+      - bearer: []
+      summary: List a checkout's payments
+      tags:
+      - Default
+  /api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds:
+    post:
+      description: "Refunds `amount` of one payment. Returns 202 with the refund;\
+        \ Stripe confirms later, through the refund webhooks or the refunds list.\
+        \ One refund can be going through per checkout at a time."
+      operationId: refundCheckoutPayment
+      parameters:
+      - explode: false
+        in: path
+        name: checkoutUuid
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: paymentUuid
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefundCheckoutPaymentRequest"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RefundCheckoutPaymentResponse"
+          description: ""
+        "401":
+          content:
+            application/json:
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    message: Unauthorized
+                    error: Unauthorized
+                    code: unauthorized
+              schema:
+                $ref: "#/components/schemas/createCheckout_401_response"
+          description: ""
+        "404":
+          content:
+            application/json:
+              examples:
+                not_found:
+                  summary: Checkout not found
+                  value:
+                    message: Checkout not found
+                    error: Not Found
+                    code: not_found
+                payment_not_found:
+                  summary: The payment is not an authorised or captured payment of
+                    this checkout
+                  value:
+                    message: The payment is not an authorised or captured payment
+                      of this checkout
+                    error: Not Found
+                    code: payment_not_found
+              schema:
+                $ref: "#/components/schemas/refundCheckoutPayment_404_response"
+          description: ""
+        "409":
+          content:
+            application/json:
+              examples:
+                not_refundable:
+                  summary: Checkout is not in a refundable state
+                  value:
+                    message: Checkout is not in a refundable state
+                    error: Conflict
+                    code: not_refundable
+                refund_in_progress:
+                  summary: Another refund on this checkout is still going through.
+                    Wait for it to finish.
+                  value:
+                    message: Another refund on this checkout is still going through.
+                      Wait for it to finish.
+                    error: Conflict
+                    code: refund_in_progress
+                payment_has_chargeback:
+                  summary: "A payment in this refund has an open or lost chargeback,\
+                    \ so it cannot be refunded"
+                  value:
+                    message: "A payment in this refund has an open or lost chargeback,\
+                      \ so it cannot be refunded"
+                    error: Conflict
+                    code: payment_has_chargeback
+              schema:
+                $ref: "#/components/schemas/refundCheckout_409_response"
+          description: ""
+        "422":
+          content:
+            application/json:
+              examples:
+                invalid_amount:
+                  summary: Invalid amount or amount arithmetic error
+                  value:
+                    message: Invalid amount or amount arithmetic error
+                    error: Unprocessable Entity
+                    code: invalid_amount
+              schema:
+                $ref: "#/components/schemas/refundCheckoutPayment_422_response"
+          description: ""
+      security:
+      - bearer: []
+      summary: Refund one payment of a checkout
+      tags:
+      - Default
+  /api/merchant/v1/checkouts/{checkoutUuid}/refunds:
+    get:
+      description: "Every refund of the checkout, newest first, however it was started."
+      operationId: listCheckoutRefunds
+      parameters:
+      - explode: false
+        in: path
+        name: checkoutUuid
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListCheckoutRefundsResponse"
+          description: ""
+        "401":
+          content:
+            application/json:
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    message: Unauthorized
+                    error: Unauthorized
+                    code: unauthorized
+              schema:
+                $ref: "#/components/schemas/createCheckout_401_response"
+          description: ""
+        "404":
+          content:
+            application/json:
+              examples:
+                not_found:
+                  summary: Checkout not found
+                  value:
+                    message: Checkout not found
+                    error: Not Found
+                    code: not_found
+              schema:
+                $ref: "#/components/schemas/getCheckout_404_response"
+          description: ""
+      security:
+      - bearer: []
+      summary: List a checkout's refunds
       tags:
       - Default
   /api/merchant/v1/settlements:
@@ -736,6 +987,7 @@ components:
           net: 0
         captured_at: 2000-01-23T04:56:07.000+00:00
         refunded_amount: 0
+        site: ""
         merchant_processor_fee: 0
         return_url: return_url
         currency: currency
@@ -781,6 +1033,11 @@ components:
           type: integer
         currency:
           type: string
+        site:
+          allOf:
+          - $ref: "#/components/schemas/CheckoutSite"
+          description: "The site this checkout is for, or null when it names none."
+          nullable: true
         service_fee:
           $ref: "#/components/schemas/Fee"
         refunded_amount:
@@ -816,6 +1073,7 @@ components:
       - remaining_amount
       - return_url
       - service_fee
+      - site
       - status
       - transaction_ref
       id: Checkout
@@ -1067,6 +1325,359 @@ components:
           minItems: 1
           type: array
       id: CheckoutFriends
+    CheckoutPayment:
+      example:
+        amount: 0
+        provider_charge_id: provider_charge_id
+        captured_at: 2000-01-23T04:56:07.000+00:00
+        type: lead
+        provider_payment_intent_id: provider_payment_intent_id
+        uuid: uuid
+        payer: ""
+        refunded_amount: 5
+        refunds:
+        - refund_uuid: refund_uuid
+          amount: 2
+          method: card_refund
+          created_at: 2000-01-23T04:56:07.000+00:00
+          provider_refund_id: provider_refund_id
+          failure_reason: failure_reason
+          status: processing
+        - refund_uuid: refund_uuid
+          amount: 2
+          method: card_refund
+          created_at: 2000-01-23T04:56:07.000+00:00
+          provider_refund_id: provider_refund_id
+          failure_reason: failure_reason
+          status: processing
+        receipt_number: receipt_number
+        refundable_amount: 5
+        captured_amount: 1
+        currency: currency
+        service_fee_amount: 6
+        payment_method: ""
+        status: authorized
+      properties:
+        uuid:
+          description: Use this to refund the payment
+          type: string
+        type:
+          description: What the payment is. Several payments can share a type; always
+            target a payment by `uuid`.
+          enum:
+          - lead
+          - additional
+          - payment_request
+          type: string
+        status:
+          enum:
+          - authorized
+          - captured
+          - partially_refunded
+          - refunded
+          type: string
+        amount:
+          description: "What the payer was charged, in minor units"
+          type: integer
+        service_fee_amount:
+          description: The part of `amount` that is the Maytes service fee; never
+            refunded
+          type: integer
+        captured_amount:
+          description: Null while the payment is only authorised
+          nullable: true
+          type: integer
+        currency:
+          maxLength: 3
+          minLength: 3
+          type: string
+        captured_at:
+          format: date-time
+          nullable: true
+          type: string
+        refunded_amount:
+          description: Completed refunds of this payment
+          type: integer
+        refundable_amount:
+          description: The most a refund of this payment may take right now
+          type: integer
+        receipt_number:
+          description: "The Maytes receipt number (`MYT-…`) the payer can quote, shown\
+            \ in the portal. Null until captured."
+          nullable: true
+          type: string
+        provider_payment_intent_id:
+          description: The Stripe PaymentIntent id on your connected account
+          nullable: true
+          type: string
+        provider_charge_id:
+          description: The Stripe charge id on your connected account
+          nullable: true
+          type: string
+        payment_method:
+          allOf:
+          - $ref: "#/components/schemas/CheckoutPaymentMethod"
+          nullable: true
+        payer:
+          allOf:
+          - $ref: "#/components/schemas/CheckoutPaymentPayer"
+          description: Who paid a `payment_request`. Null on the buyer's own payments.
+          nullable: true
+        refunds:
+          items:
+            $ref: "#/components/schemas/CheckoutPaymentRefund"
+          type: array
+      required:
+      - amount
+      - captured_amount
+      - captured_at
+      - currency
+      - payer
+      - payment_method
+      - provider_charge_id
+      - provider_payment_intent_id
+      - receipt_number
+      - refundable_amount
+      - refunded_amount
+      - refunds
+      - service_fee_amount
+      - status
+      - type
+      - uuid
+      id: CheckoutPayment
+    CheckoutPaymentMethod:
+      properties:
+        type:
+          type: string
+        card_brand:
+          nullable: true
+          type: string
+        card_last4:
+          nullable: true
+          type: string
+        wallet_type:
+          nullable: true
+          type: string
+      required:
+      - card_brand
+      - card_last4
+      - type
+      - wallet_type
+      id: CheckoutPaymentMethod
+    CheckoutPaymentPayer:
+      properties:
+        name:
+          nullable: true
+          type: string
+        email:
+          nullable: true
+          type: string
+        mobile:
+          nullable: true
+          type: string
+      required:
+      - email
+      - mobile
+      - name
+      id: CheckoutPaymentPayer
+    CheckoutPaymentRefund:
+      example:
+        refund_uuid: refund_uuid
+        amount: 2
+        method: card_refund
+        created_at: 2000-01-23T04:56:07.000+00:00
+        provider_refund_id: provider_refund_id
+        failure_reason: failure_reason
+        status: processing
+      properties:
+        refund_uuid:
+          description: "The refund this belongs to, as listed by the refunds endpoint"
+          type: string
+        amount:
+          type: integer
+        method:
+          description: "`hold_reduction`: taken out of an authorised additional before\
+            \ its capture, with no refund at Stripe"
+          enum:
+          - card_refund
+          - hold_reduction
+          type: string
+        status:
+          description: "`processing` until Stripe confirms, then `completed`; `failed`\
+            \ when the money could not be returned"
+          enum:
+          - processing
+          - completed
+          - failed
+          type: string
+        failure_reason:
+          nullable: true
+          type: string
+        provider_refund_id:
+          description: The Stripe refund id (`re_…`) on your connected account
+          nullable: true
+          type: string
+        created_at:
+          format: date-time
+          type: string
+      required:
+      - amount
+      - created_at
+      - failure_reason
+      - method
+      - provider_refund_id
+      - refund_uuid
+      - status
+      id: CheckoutPaymentRefund
+    CheckoutRefund:
+      example:
+        initiated_by: ""
+        reason: reason
+        completed_at: 2000-01-23T04:56:07.000+00:00
+        amount: 0
+        merchant_refund_ref: merchant_refund_ref
+        payments:
+        - amount: 6
+          method: card_refund
+          payment_uuid: payment_uuid
+          provider_refund_id: provider_refund_id
+          failure_reason: failure_reason
+          status: processing
+        - amount: 6
+          method: card_refund
+          payment_uuid: payment_uuid
+          provider_refund_id: provider_refund_id
+          failure_reason: failure_reason
+          status: processing
+        created_at: 2000-01-23T04:56:07.000+00:00
+        currency: currency
+        uuid: uuid
+        status: processing
+      properties:
+        uuid:
+          description: The `refund_id` of the refund webhooks
+          type: string
+        merchant_refund_ref:
+          nullable: true
+          type: string
+        reason:
+          nullable: true
+          type: string
+        status:
+          description: "`processing` until Stripe confirms, then `completed`; `failed`\
+            \ when the money could not be returned"
+          enum:
+          - processing
+          - completed
+          - failed
+          type: string
+        amount:
+          description: "Total across the payments refunded, in minor units"
+          type: integer
+        currency:
+          maxLength: 3
+          minLength: 3
+          type: string
+        initiated_by:
+          allOf:
+          - $ref: "#/components/schemas/CheckoutRefundInitiatedBy"
+          nullable: true
+        created_at:
+          format: date-time
+          type: string
+        completed_at:
+          format: date-time
+          nullable: true
+          type: string
+        payments:
+          description: One entry per payment this refund returns money from
+          items:
+            $ref: "#/components/schemas/CheckoutRefundPayment"
+          type: array
+      required:
+      - amount
+      - completed_at
+      - created_at
+      - currency
+      - initiated_by
+      - merchant_refund_ref
+      - payments
+      - reason
+      - status
+      - uuid
+      id: CheckoutRefund
+    CheckoutRefundInitiatedBy:
+      properties:
+        source:
+          enum:
+          - merchant_api
+          - merchant_portal
+          - maytes_admin
+          type: string
+        user_uuid:
+          nullable: true
+          type: string
+      required:
+      - source
+      - user_uuid
+      id: CheckoutRefundInitiatedBy
+    CheckoutRefundPayment:
+      example:
+        amount: 6
+        method: card_refund
+        payment_uuid: payment_uuid
+        provider_refund_id: provider_refund_id
+        failure_reason: failure_reason
+        status: processing
+      properties:
+        payment_uuid:
+          description: "The payment refunded, as listed by the payments endpoint"
+          type: string
+        amount:
+          type: integer
+        method:
+          description: "`hold_reduction`: taken out of an authorised additional before\
+            \ its capture, with no refund at Stripe"
+          enum:
+          - card_refund
+          - hold_reduction
+          type: string
+        status:
+          description: "`processing` until Stripe confirms, then `completed`; `failed`\
+            \ when the money could not be returned"
+          enum:
+          - processing
+          - completed
+          - failed
+          type: string
+        failure_reason:
+          nullable: true
+          type: string
+        provider_refund_id:
+          description: The Stripe refund id (`re_…`) on your connected account
+          nullable: true
+          type: string
+      required:
+      - amount
+      - failure_reason
+      - method
+      - payment_uuid
+      - provider_refund_id
+      - status
+      id: CheckoutRefundPayment
+    CheckoutSite:
+      properties:
+        uuid:
+          type: string
+        reference:
+          type: string
+        name:
+          type: string
+      required:
+      - name
+      - reference
+      - uuid
+      id: CheckoutSite
     CreateCheckoutRequest:
       example:
         allocation_model: basic_amount
@@ -1096,6 +1707,7 @@ components:
         metadata:
           key: ""
         merchant_order_id: merchant_order_id
+        site_reference: site_reference
         tax: ""
         friends: ""
         shipping_amount: 0
@@ -1242,6 +1854,13 @@ components:
           - item_assignment
           nullable: true
           type: string
+        site_reference:
+          description: "Your own reference of the site this checkout is for, when\
+            \ you sell for several sites. Get checkout returns that site. Sites must\
+            \ be turned on for your account."
+          minLength: 1
+          nullable: true
+          type: string
         friends:
           allOf:
           - $ref: "#/components/schemas/CheckoutFriends"
@@ -1280,8 +1899,8 @@ components:
           maxLength: 500
           type: string
         merchant_refund_ref:
-          description: Idempotency key scoped to the merchant. Repeating the same
-            value returns the existing refund.
+          description: "Your own tag for this refund, sent back in the refund webhooks.\
+            \ Not an idempotency key."
           maxLength: 255
           minLength: 1
           type: string
@@ -1539,6 +2158,7 @@ components:
             net: 0
           captured_at: 2000-01-23T04:56:07.000+00:00
           refunded_amount: 0
+          site: ""
           merchant_processor_fee: 0
           return_url: return_url
           currency: currency
@@ -1611,6 +2231,132 @@ components:
       - $ref: "#/components/schemas/DonationLineItem"
       - $ref: "#/components/schemas/OtherLineItem"
       id: LineItem
+    ListCheckoutPaymentsResponse:
+      example:
+        data:
+        - amount: 0
+          provider_charge_id: provider_charge_id
+          captured_at: 2000-01-23T04:56:07.000+00:00
+          type: lead
+          provider_payment_intent_id: provider_payment_intent_id
+          uuid: uuid
+          payer: ""
+          refunded_amount: 5
+          refunds:
+          - refund_uuid: refund_uuid
+            amount: 2
+            method: card_refund
+            created_at: 2000-01-23T04:56:07.000+00:00
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          - refund_uuid: refund_uuid
+            amount: 2
+            method: card_refund
+            created_at: 2000-01-23T04:56:07.000+00:00
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          receipt_number: receipt_number
+          refundable_amount: 5
+          captured_amount: 1
+          currency: currency
+          service_fee_amount: 6
+          payment_method: ""
+          status: authorized
+        - amount: 0
+          provider_charge_id: provider_charge_id
+          captured_at: 2000-01-23T04:56:07.000+00:00
+          type: lead
+          provider_payment_intent_id: provider_payment_intent_id
+          uuid: uuid
+          payer: ""
+          refunded_amount: 5
+          refunds:
+          - refund_uuid: refund_uuid
+            amount: 2
+            method: card_refund
+            created_at: 2000-01-23T04:56:07.000+00:00
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          - refund_uuid: refund_uuid
+            amount: 2
+            method: card_refund
+            created_at: 2000-01-23T04:56:07.000+00:00
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          receipt_number: receipt_number
+          refundable_amount: 5
+          captured_amount: 1
+          currency: currency
+          service_fee_amount: 6
+          payment_method: ""
+          status: authorized
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/CheckoutPayment"
+          type: array
+      required:
+      - data
+      id: ListCheckoutPaymentsResponse
+    ListCheckoutRefundsResponse:
+      example:
+        data:
+        - initiated_by: ""
+          reason: reason
+          completed_at: 2000-01-23T04:56:07.000+00:00
+          amount: 0
+          merchant_refund_ref: merchant_refund_ref
+          payments:
+          - amount: 6
+            method: card_refund
+            payment_uuid: payment_uuid
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          - amount: 6
+            method: card_refund
+            payment_uuid: payment_uuid
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          created_at: 2000-01-23T04:56:07.000+00:00
+          currency: currency
+          uuid: uuid
+          status: processing
+        - initiated_by: ""
+          reason: reason
+          completed_at: 2000-01-23T04:56:07.000+00:00
+          amount: 0
+          merchant_refund_ref: merchant_refund_ref
+          payments:
+          - amount: 6
+            method: card_refund
+            payment_uuid: payment_uuid
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          - amount: 6
+            method: card_refund
+            payment_uuid: payment_uuid
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          created_at: 2000-01-23T04:56:07.000+00:00
+          currency: currency
+          uuid: uuid
+          status: processing
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/CheckoutRefund"
+          type: array
+      required:
+      - data
+      id: ListCheckoutRefundsResponse
     ListSettlementsResponse:
       example:
         data:
@@ -1814,6 +2560,61 @@ components:
       - unit_price
       title: PhysicalGoodsLineItem
       id: PhysicalGoodsLineItem
+    RefundCheckoutPaymentRequest:
+      example:
+        reason: reason
+        amount: 0
+        merchant_refund_ref: merchant_refund_ref
+      properties:
+        amount:
+          description: "Amount to refund, in minor units. At most the payment's `refundable_amount`."
+          exclusiveMinimum: true
+          minimum: 0
+          type: integer
+        merchant_refund_ref:
+          description: "Your own tag for this refund, sent back in the refund webhooks.\
+            \ It may repeat across refunds."
+          maxLength: 255
+          minLength: 1
+          type: string
+        reason:
+          description: "Free-text reason, sent back in the refund webhooks."
+          maxLength: 500
+          type: string
+      required:
+      - amount
+      id: RefundCheckoutPaymentRequest
+    RefundCheckoutPaymentResponse:
+      example:
+        data:
+          initiated_by: ""
+          reason: reason
+          completed_at: 2000-01-23T04:56:07.000+00:00
+          amount: 0
+          merchant_refund_ref: merchant_refund_ref
+          payments:
+          - amount: 6
+            method: card_refund
+            payment_uuid: payment_uuid
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          - amount: 6
+            method: card_refund
+            payment_uuid: payment_uuid
+            provider_refund_id: provider_refund_id
+            failure_reason: failure_reason
+            status: processing
+          created_at: 2000-01-23T04:56:07.000+00:00
+          currency: currency
+          uuid: uuid
+          status: processing
+      properties:
+        data:
+          $ref: "#/components/schemas/CheckoutRefund"
+      required:
+      - data
+      id: RefundCheckoutPaymentResponse
     ServiceCustomData:
       properties:
         serviceType:
@@ -2171,6 +2972,7 @@ components:
           code:
             enum:
             - api_checkouts_disabled
+            - sites_not_enabled
             type: string
         required:
         - code
@@ -2207,6 +3009,9 @@ components:
             - invalid_friends
             - amount_below_minimum
             - invalid_amount_arithmetic
+            - site_not_found
+            - site_archived
+            - site_required
             - currency_not_supported
             - merchant_currency_mismatch
             - merchant_not_configured
@@ -2325,6 +3130,7 @@ components:
           code:
             enum:
             - not_refundable
+            - refund_in_progress
             - payment_has_chargeback
             type: string
         required:
@@ -2333,6 +3139,39 @@ components:
         metadata:
           key: ""
         code: not_refundable
+        message: message
+        error: error
+    refundCheckoutPayment_404_response:
+      allOf:
+      - $ref: "#/components/schemas/ErrorResponseDto"
+      - properties:
+          code:
+            enum:
+            - not_found
+            - payment_not_found
+            type: string
+        required:
+        - code
+      example:
+        metadata:
+          key: ""
+        code: not_found
+        message: message
+        error: error
+    refundCheckoutPayment_422_response:
+      allOf:
+      - $ref: "#/components/schemas/ErrorResponseDto"
+      - properties:
+          code:
+            enum:
+            - invalid_amount
+            type: string
+        required:
+        - code
+      example:
+        metadata:
+          key: ""
+        code: invalid_amount
         message: message
         error: error
   securitySchemes:

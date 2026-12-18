@@ -42,7 +42,13 @@ namespace MaytesApiClient.Model
             /// Enum ApiCheckoutsDisabled for value: api_checkouts_disabled
             /// </summary>
             [EnumMember(Value = "api_checkouts_disabled")]
-            ApiCheckoutsDisabled = 1
+            ApiCheckoutsDisabled = 1,
+
+            /// <summary>
+            /// Enum SitesNotEnabled for value: sites_not_enabled
+            /// </summary>
+            [EnumMember(Value = "sites_not_enabled")]
+            SitesNotEnabled = 2
         }
 
 

@@ -163,6 +163,15 @@ namespace MaytesApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Site'
+        /// </summary>
+        [Fact]
+        public void SiteTest()
+        {
+            // TODO unit test for the property 'Site'
+        }
+
+        /// <summary>
         /// Test the property 'ServiceFee'
         /// </summary>
         [Fact]

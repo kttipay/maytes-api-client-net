@@ -140,6 +140,30 @@ namespace MaytesApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test ListCheckoutPayments
+        /// </summary>
+        [Fact]
+        public void ListCheckoutPaymentsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string checkoutUuid = null;
+            //var response = instance.ListCheckoutPayments(checkoutUuid);
+            //Assert.IsType<ListCheckoutPaymentsResponse>(response);
+        }
+
+        /// <summary>
+        /// Test ListCheckoutRefunds
+        /// </summary>
+        [Fact]
+        public void ListCheckoutRefundsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string checkoutUuid = null;
+            //var response = instance.ListCheckoutRefunds(checkoutUuid);
+            //Assert.IsType<ListCheckoutRefundsResponse>(response);
+        }
+
+        /// <summary>
         /// Test ListSettlements
         /// </summary>
         [Fact]
@@ -167,6 +191,20 @@ namespace MaytesApiClient.Test.Api
             //string checkoutUuid = null;
             //CreateRefundRequest createRefundRequest = null;
             //instance.RefundCheckout(checkoutUuid, createRefundRequest);
+        }
+
+        /// <summary>
+        /// Test RefundCheckoutPayment
+        /// </summary>
+        [Fact]
+        public void RefundCheckoutPaymentTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string checkoutUuid = null;
+            //string paymentUuid = null;
+            //RefundCheckoutPaymentRequest refundCheckoutPaymentRequest = null;
+            //var response = instance.RefundCheckoutPayment(checkoutUuid, paymentUuid, refundCheckoutPaymentRequest);
+            //Assert.IsType<RefundCheckoutPaymentResponse>(response);
         }
     }
 }
