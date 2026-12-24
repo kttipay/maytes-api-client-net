@@ -51,10 +51,16 @@ namespace MaytesApiClient.Model
             RefundInProgress = 2,
 
             /// <summary>
+            /// Enum CaptureInProgress for value: capture_in_progress
+            /// </summary>
+            [EnumMember(Value = "capture_in_progress")]
+            CaptureInProgress = 3,
+
+            /// <summary>
             /// Enum PaymentHasChargeback for value: payment_has_chargeback
             /// </summary>
             [EnumMember(Value = "payment_has_chargeback")]
-            PaymentHasChargeback = 3
+            PaymentHasChargeback = 4
         }
 
 

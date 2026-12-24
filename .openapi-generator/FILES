@@ -9,6 +9,7 @@ docs/CancelCheckoutRequest.md
 docs/CancelCheckoutResponse.md
 docs/CaptureCheckout409Response.md
 docs/CaptureCheckout422Response.md
+docs/CaptureCheckout503Response.md
 docs/CaptureCheckoutRequest.md
 docs/CaptureCheckoutResponse.md
 docs/Checkout.md
@@ -80,6 +81,7 @@ src/MaytesApiClient.Test/Model/CancelCheckoutRequestTests.cs
 src/MaytesApiClient.Test/Model/CancelCheckoutResponseTests.cs
 src/MaytesApiClient.Test/Model/CaptureCheckout409ResponseTests.cs
 src/MaytesApiClient.Test/Model/CaptureCheckout422ResponseTests.cs
+src/MaytesApiClient.Test/Model/CaptureCheckout503ResponseTests.cs
 src/MaytesApiClient.Test/Model/CaptureCheckoutRequestTests.cs
 src/MaytesApiClient.Test/Model/CaptureCheckoutResponseTests.cs
 src/MaytesApiClient.Test/Model/CheckoutCancelledTests.cs
@@ -167,6 +169,7 @@ src/MaytesApiClient/Model/CancelCheckoutRequest.cs
 src/MaytesApiClient/Model/CancelCheckoutResponse.cs
 src/MaytesApiClient/Model/CaptureCheckout409Response.cs
 src/MaytesApiClient/Model/CaptureCheckout422Response.cs
+src/MaytesApiClient/Model/CaptureCheckout503Response.cs
 src/MaytesApiClient/Model/CaptureCheckoutRequest.cs
 src/MaytesApiClient/Model/CaptureCheckoutResponse.cs
 src/MaytesApiClient/Model/Checkout.cs

@@ -160,6 +160,14 @@ paths:
                     message: This site is archived and cannot take new checkouts
                     error: Unprocessable Entity
                     code: site_archived
+                site_incomplete:
+                  summary: "This site has no logo yet and cannot take new checkouts:\
+                    \ add a logo in the portal"
+                  value:
+                    message: "This site has no logo yet and cannot take new checkouts:\
+                      \ add a logo in the portal"
+                    error: Unprocessable Entity
+                    code: site_incomplete
                 site_required:
                   summary: "Every checkout must name one of your sites: send site_reference"
                   value:
@@ -357,6 +365,19 @@ paths:
               schema:
                 $ref: "#/components/schemas/captureCheckout_422_response"
           description: ""
+        "503":
+          content:
+            application/json:
+              examples:
+                capture_not_finished:
+                  summary: "Capture not finished, call capture again"
+                  value:
+                    message: "Capture not finished, call capture again"
+                    error: Service Unavailable
+                    code: capture_not_finished
+              schema:
+                $ref: "#/components/schemas/captureCheckout_503_response"
+          description: ""
       security:
       - bearer: []
       summary: Capture authorized checkout
@@ -525,6 +546,14 @@ paths:
                       Wait for it to finish.
                     error: Conflict
                     code: refund_in_progress
+                capture_in_progress:
+                  summary: A payment of this checkout is being taken right now. Try
+                    again in a minute.
+                  value:
+                    message: A payment of this checkout is being taken right now.
+                      Try again in a minute.
+                    error: Conflict
+                    code: capture_in_progress
                 payment_has_chargeback:
                   summary: "A payment in this refund has an open or lost chargeback,\
                     \ so it cannot be refunded"
@@ -679,6 +708,14 @@ paths:
                       Wait for it to finish.
                     error: Conflict
                     code: refund_in_progress
+                capture_in_progress:
+                  summary: A payment of this checkout is being taken right now. Try
+                    again in a minute.
+                  value:
+                    message: A payment of this checkout is being taken right now.
+                      Try again in a minute.
+                    error: Conflict
+                    code: capture_in_progress
                 payment_has_chargeback:
                   summary: "A payment in this refund has an open or lost chargeback,\
                     \ so it cannot be refunded"
@@ -3011,6 +3048,7 @@ components:
             - invalid_amount_arithmetic
             - site_not_found
             - site_archived
+            - site_incomplete
             - site_required
             - currency_not_supported
             - merchant_currency_mismatch
@@ -3091,6 +3129,22 @@ components:
         code: order_mismatch
         message: message
         error: error
+    captureCheckout_503_response:
+      allOf:
+      - $ref: "#/components/schemas/ErrorResponseDto"
+      - properties:
+          code:
+            enum:
+            - capture_not_finished
+            type: string
+        required:
+        - code
+      example:
+        metadata:
+          key: ""
+        code: capture_not_finished
+        message: message
+        error: error
     cancelCheckout_409_response:
       allOf:
       - $ref: "#/components/schemas/ErrorResponseDto"
@@ -3131,6 +3185,7 @@ components:
             enum:
             - not_refundable
             - refund_in_progress
+            - capture_in_progress
             - payment_has_chargeback
             type: string
         required:
